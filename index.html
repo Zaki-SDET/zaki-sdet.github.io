@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ahmad Zaki — Software Development Engineer in Test. Test automation, API quality, distributed systems, performance engineering and CI/CD.">
+<title>Ahmad Zaki | SDET &amp; Quality Engineering</title>
+<style>
+
+:root{
+--ink:#182438;--muted:#53637a;--accent:#2457d6;--line:#e0e6ef;--paper:#fff;--soft:#f4f7fc;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{
+box-sizing:border-box}
+html{
+scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+margin:0;color:var(--ink);background:var(--paper);font:16px/1.7 system-ui,sans-serif}
+a{
+color:inherit}
+a:focus-visible{
+outline:3px solid var(--accent);outline-offset:4px}
+.wrap{
+max-width:1120px;margin:auto;padding:0 34px}
+header{
+position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(15px);border-bottom:1px solid var(--line);z-index:5}
+.nav{
+height:70px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{
+font:700 18px var(--mono);text-decoration:none;color:var(--accent);white-space:nowrap}
+nav{
+display:flex;gap:24px;flex-wrap:wrap}
+nav a{
+font:500 13px var(--mono);text-decoration:none;color:var(--muted)}
+nav a:hover{
+color:var(--accent)}
+.hero{
+background:radial-gradient(ellipse at 5% 0%,#dce6ff 0%,transparent 60%),linear-gradient(#e7ecf560 1px,transparent 1px),linear-gradient(90deg,#e7ecf560 1px,transparent 1px);background-size:auto,90px 90px,90px 90px;border-bottom:1px solid var(--line)}
+.hero-inner{
+min-height:660px;display:flex;flex-direction:column;justify-content:center;padding-top:75px;padding-bottom:80px}
+.eyebrow,.kicker{
+font:600 13px var(--mono);color:var(--accent);letter-spacing:.05em}
+.hero h1{
+font:800 clamp(48px,8vw,100px)/1.05 var(--mono);letter-spacing:-.085em;margin:24px 0}
+.hero h1 span{
+color:var(--accent)}
+.role{
+font:600 clamp(18px,2.4vw,27px) var(--mono);margin:0 0 25px}
+.lead{
+max-width:680px;font-size:19px;color:var(--muted);margin:0 0 36px}
+.actions{
+display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{
+display:inline-block;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:12px 21px;font-weight:650;font-size:14px;background:#fff}
+.btn.primary{
+background:var(--accent);color:white;border-color:var(--accent)}
+.btn:hover{
+box-shadow:0 4px 14px #24365b1a}
+.section{
+padding:84px 0;border-bottom:1px solid var(--line)}
+.section h2{
+font:750 clamp(28px,4vw,42px)/1.2 var(--mono);letter-spacing:-.06em;margin:0 0 24px}
+.section-intro{
+max-width:800px;font-size:17px;color:var(--muted);margin:0 0 30px}
+.facts{
+display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.fact{
+padding:20px 22px;background:var(--soft);border:1px solid var(--line);border-radius:10px}
+.fact strong{
+display:block;color:var(--accent);font:700 28px var(--mono);margin-bottom:6px}
+.fact span{
+color:var(--muted);font-size:14px}
+.grid{
+display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{
+border:1px solid var(--line);border-radius:12px;padding:26px;background:#fff}
+.card h3{
+font-size:19px;line-height:1.4;margin:0 0 10px}
+.card p{
+margin:0 0 16px;color:var(--muted);font-size:15px}
+.chips{
+display:flex;flex-wrap:wrap;gap:7px}
+.chip{
+font:500 12px var(--mono);border-radius:5px;background:var(--soft);color:#34527c;padding:6px 9px;white-space:nowrap}
+.timeline{
+border-left:2px solid var(--line);padding-left:30px;margin-left:6px}
+.job{
+position:relative;padding:0 0 35px;margin-bottom:25px;border-bottom:1px solid var(--line)}
+.job:last-child{
+margin-bottom:0;border:0;padding-bottom:0}
+.job:before{
+content:'';position:absolute;left:-37px;top:10px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid #fff}
+.job-head{
+display:flex;justify-content:space-between;gap:14px;align-items:baseline;flex-wrap:wrap}
+.job h3{
+font-size:23px;margin:0}
+.date{
+font:500 13px var(--mono);color:var(--muted)}
+.company{
+font-weight:600;color:var(--accent);margin:4px 0 13px}
+.job ul{
+padding-left:20px;color:var(--muted);margin:0}
+.job li{
+margin:7px 0}
+.tools .card{
+padding:22px}
+.tools h3{
+font:700 15px var(--mono);color:var(--ink)}
+.contact{
+background:var(--soft)}
+footer{
+padding:30px 0;color:var(--muted);font-size:13px}
+.footer-row{
+display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:700px){
+.wrap{
+padding-left:20px;padding-right:20px}
+.nav{
+height:auto;padding-top:15px;padding-bottom:15px;align-items:flex-start;flex-direction:column;gap:12px}
+nav{
+gap:14px}
+.hero-inner{
+min-height:540px}
+.hero h1{
+font-size:clamp(40px,11vw,69px);letter-spacing:-.07em}
+.grid,.facts{
+grid-template-columns:1fr}
+.section{
+padding:60px 0}
+.timeline{
+padding-left:22px}
+.job:before{
+left:-29px}
+}
+@media(prefers-reduced-motion:reduce){
+html{
+scroll-behavior:auto}
+}
+
+
+.typing-title{
+min-height:1.1em}
+
+.hero h1 #first-name{
+color:var(--ink)}
+
+.hero h1 #last-name{
+color:var(--accent)}
+
+.typing-cursor{
+display:inline-block;width:.055em;height:.86em;margin-left:.06em;background:var(--accent);vertical-align:-.04em;visibility:hidden}
+
+.typing-cursor.active{
+visibility:visible;animation:cursor-blink .85s step-end infinite}
+
+@keyframes cursor-blink{
+50%{
+opacity:0}
+}
+
+.job{
+padding-bottom:36px}
+.job ul{
+line-height:1.75}
+.job li{
+margin:9px 0}
+.job-summary{
+color:var(--muted);margin:8px 0 16px;font-size:15px}
+
+.job-stack{
+margin-top:22px}
+.job-stack .chip{
+background:#eef2f8}
+
+.tools .grid{
+gap:20px}
+.tools .card{
+padding:25px;box-shadow:0 5px 18px #24365b06}
+.tools .card h3{
+font-size:16px;margin-bottom:18px}
+.tools .chips{
+gap:9px}
+.tools .chip{
+display:inline-flex;align-items:center;gap:8px;padding:9px 11px;background:#f5f7fb;border:1px solid #e6ebf3;border-radius:8px;color:#243b5c;white-space:normal;line-height:1.25;font:500 13px/1.3 system-ui,sans-serif}
+.skill-icon{
+width:19px;height:19px;object-fit:contain;flex:none}
+.logo-fallback{
+display:inline-grid;place-items:center;width:19px;height:19px;flex:none;background:#e1e9f8;border-radius:4px;font:700 9px var(--mono);color:#34527c}
+[hidden]{
+display:none!important}
+
+@media(prefers-reduced-motion:reduce){
+.typing-cursor{
+display:none}
+}
+
+</style>
+</head>
+<body>
+<header>
+<div class="wrap nav">
+<a class="brand" href="#top">&lt;az /&gt;</a>
+<nav aria-label="Main navigation">
+<a href="#about">About</a>
+<a href="#projects">Projects</a>
+<a href="#experience">Experience</a>
+<a href="#skills">Skills</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
+</header>
+<main id="top">
+<section class="hero">
+<div class="wrap hero-inner">
+<div class="eyebrow">Hello, I'm</div>
+<h1 class="typing-title" aria-label="Ahmad Zaki."><span id="first-name" aria-hidden="true">Ahmad </span><span id="last-name" aria-hidden="true">Zaki.</span><span class="typing-cursor" id="typing-cursor" aria-hidden="true"></span></h1>
+<p class="role">Software Development Engineer in Test</p>
+<p class="lead">I build reliable automation frameworks, validate distributed systems, and turn complex software quality challenges into repeatable engineering solutions.</p>
+<div class="actions">
+<a class="btn primary" href="#projects">Explore my work</a>
+<a class="btn" href="https://github.com/Zaki-SDET">GitHub</a>
+<a class="btn" href="https://www.linkedin.com/in/ahmad-n-08a600288/">LinkedIn</a>
+</div>
+</div>
+</section>
+<section id="about" class="section">
+<div class="wrap">
+<h2>About me</h2>
+<p class="section-intro">I'm a QA Automation Engineer based in Phoenix, Arizona, with over six years of experience across financial services, healthcare, and enterprise software. I specialize in end-to-end automation, API and event-driven testing, performance engineering, and continuous integration. I enjoy investigating failures at their source and building tools that make quality a shared engineering responsibility.</p>
+<div class="facts">
+<div class="fact">
+<strong>6+ years</strong>
+<span>Quality engineering experience</span>
+</div>
+<div class="fact">
+<strong>UI + API</strong>
+<span>End-to-end automation</span>
+</div>
+<div class="fact">
+<strong>CI/CD</strong>
+<span>Continuous quality engineering</span>
+</div>
+</div>
+</div>
+</section>
+<section id="projects" class="section">
+<div class="wrap">
+<h2>Selected work</h2>
+<p class="section-intro">A selection of engineering initiatives and personal projects. Enterprise work is summarized without proprietary code or internal details.</p>
+<div class="grid">
+<article class="card">
+<h3>01 / Event-driven test automation</h3>
+<p>Developed automation for notification and event-processing systems, including Kafka-based integration validation, asynchronous workflows and multi-channel delivery.</p>
+<div class="chips">
+<span class="chip">Kafka</span>
+<span class="chip">Cypress</span>
+<span class="chip">TypeScript</span>
+<span class="chip">REST APIs</span>
+</div>
+</article>
+<article class="card">
+<h3>02 / Performance engineering</h3>
+<p>Designed load tests and analyzed latency, throughput and reliability to help identify performance bottlenecks across APIs and chatbot services.</p>
+<div class="chips">
+<span class="chip">k6</span>
+<span class="chip">Grafana</span>
+<span class="chip">JMeter</span>
+</div>
+</article>
+<article class="card">
+<h3>03 / API &amp; UI quality at scale</h3>
+<p>Built automated regression and negative testing coverage for service APIs and web applications. Expanding automation capabilities with Playwright as part of a framework transition.</p>
+<div class="chips">
+<span class="chip">Playwright</span>
+<span class="chip">Cypress</span>
+<span class="chip">Karate</span>
+<span class="chip">Postman</span>
+</div>
+</article>
+<article class="card">
+<h3>04 / GYMMM</h3>
+<p>Founder of a gym management platform supporting membership workflows, QR check-in, bookings, analytics and payment integration.</p>
+<div class="chips">
+<span class="chip">React</span>
+<span class="chip">Node.js</span>
+<span class="chip">MongoDB</span>
+<span class="chip">Stripe</span>
+</div>
+<p style="margin:16px 0 0">
+<a href="https://gymmm.app" style="color:var(--accent);font-weight:650">Visit GYMMM →</a>
+</p>
+</article>
+</div>
+</div>
+</section>
+<section id="experience" class="section">
+<div class="wrap">
+<h2>Experience</h2>
+<div class="timeline">
+<article class="job">
+<div class="job-head">
+<h3>Quality Assurance Automation Engineer (SDET)</h3>
+<span class="date">Oct 2023 – Present</span>
+</div>
+<p class="company">KUBRA · Tempe, Arizona</p>
+<p class="job-summary">Quality engineering across cloud-hosted enterprise platforms, event-driven services and customer communication products.</p>
+<ul>
+<li>Design and maintain automated test suites for web applications, REST and GraphQL services, messaging platforms, chatbots and mobile workflows, covering functional, regression, integration and end-to-end scenarios.</li>
+<li>Build reusable automation utilities and test data strategies using Cypress, TypeScript and JavaScript to reduce repeated setup and make complex workflows easier to validate.</li>
+<li>Develop coverage for notification delivery, customer preferences, template rendering, URL shortening, application configuration and asynchronous event processing, including negative and boundary scenarios.</li>
+<li>Created a baseline Kafka testing utility that contributed to a shared Cypress plugin, supporting producer and consumer integration checks and event payload validation.</li>
+<li>Validate multi-channel notifications across SMS, email and push, as well as Google Dialogflow CX chatbot behavior and downstream service interactions.</li>
+<li>Design and execute k6 load and performance tests for APIs, notification workflows and chatbot services; analyze response times, throughput and errors using Grafana.</li>
+<li>Investigate failed automation and application defects through Splunk logs, Honeycomb observability, request traces, database checks and collaboration with developers.</li>
+<li>Maintain CI/CD integration in CircleCI, manage framework and dependency upgrades, support release readiness and document automation practices for team onboarding.</li>
+<li>Adapt automation workflows to Playwright as part of the team’s framework transition while continuing to maintain Cypress expertise.</li>
+</ul>
+<div class="chips job-stack">
+<span class="chip">Cypress</span>
+<span class="chip">Playwright</span>
+<span class="chip">TypeScript</span>
+<span class="chip">Kafka</span>
+<span class="chip">k6</span>
+<span class="chip">Grafana</span>
+<span class="chip">CircleCI</span>
+<span class="chip">Splunk</span>
+<span class="chip">Honeycomb</span>
+<span class="chip">AWS</span>
+<span class="chip">GCP</span>
+</div>
+</article>
+<article class="job">
+<div class="job-head">
+<h3>QA Engineer</h3>
+<span class="date">Jan 2022 – Oct 2023</span>
+</div>
+<p class="company">CareFirst BlueCross BlueShield · Remote</p>
+<p class="job-summary">Automation and release validation in healthcare technology, with an emphasis on API reliability and cross-browser coverage.</p>
+<ul>
+<li>Collaborated with Agile delivery teams on sprint planning, backlog grooming and requirement analysis to translate user stories into testable scenarios.</li>
+<li>Enhanced Cypress and Selenium WebDriver frameworks with Java, JUnit, Cucumber, Karate API and Maven, supporting reusable regression automation.</li>
+<li>Automated HTTP requests and response assertions with Karate, including methods, payloads, query parameters and expected error behavior.</li>
+<li>Created and maintained Jenkins jobs to execute regression tests on code changes and scheduled intervals, providing consistent release feedback.</li>
+<li>Implemented advanced Selenium interactions for complex UI flows, including keyboard actions and drag-and-drop behavior.</li>
+<li>Validated cross-browser and cross-platform behavior with Selenium Grid and investigated failures alongside developers through logs and debugging tools.</li>
+<li>Documented defects using Jira and Azure DevOps, supported regression sweeps and verified deployments for release readiness.</li>
+</ul>
+<div class="chips job-stack">
+<span class="chip">Cypress</span>
+<span class="chip">Selenium</span>
+<span class="chip">Java</span>
+<span class="chip">Cucumber</span>
+<span class="chip">Karate API</span>
+<span class="chip">JUnit</span>
+<span class="chip">Jenkins</span>
+<span class="chip">Maven</span>
+<span class="chip">Jira</span>
+</div>
+</article>
+<article class="job">
+<div class="job-head">
+<h3>QA Engineer</h3>
+<span class="date">Jun 2019 – Dec 2021</span>
+</div>
+<p class="company">Capital One · McLean, Virginia</p>
+<p class="job-summary">Functional and automated quality assurance for financial services applications, APIs and backend validation.</p>
+<ul>
+<li>Partnered with developers and business analysts to clarify requirements, define test scenarios and verify business workflows.</li>
+<li>Developed reusable Selenium WebDriver, TestNG and Cucumber automation suites with Page Object Model and data-driven testing patterns.</li>
+<li>Implemented BDD scenarios with Gherkin and JavaScript to make acceptance coverage easier for the team to understand and maintain.</li>
+<li>Tested REST and SOAP APIs with Postman, Karate and SoapUI, validating successful transactions, error handling and endpoint behavior.</li>
+<li>Performed SQL queries for backend validation and checked consistency between application responses and stored data.</li>
+<li>Configured Jenkins CI/CD jobs with Maven and Git to automate regression execution, maintain reporting and support release verification.</li>
+<li>Produced test execution reports, contributed to sprint reviews and defect triage, and collaborated on issue investigation and resolution.</li>
+</ul>
+<div class="chips job-stack">
+<span class="chip">Selenium</span>
+<span class="chip">Java</span>
+<span class="chip">JavaScript</span>
+<span class="chip">TestNG</span>
+<span class="chip">Cucumber</span>
+<span class="chip">Postman</span>
+<span class="chip">SQL</span>
+<span class="chip">Jenkins</span>
+<span class="chip">SoapUI</span>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section id="skills" class="section tools">
+<div class="wrap">
+<h2>Technical toolkit</h2>
+<p class="section-intro">Languages, frameworks and platforms I use to design, automate, diagnose and deliver quality software.</p>
+<div class="grid">
+<article class="card">
+<h3>Programming &amp; data</h3>
+<div class="chips">
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/javascript" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">JA</span>JavaScript</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/typescript" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">TY</span>TypeScript</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">JA</span>Java</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuresqldatabase/azuresqldatabase-original.svg" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">SQ</span>SQL</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">C</span>C#</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/apachegroovy" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">GR</span>Groovy</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/html5" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">HT</span>HTML</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/css" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">CS</span>CSS</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/xml" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">XM</span>XML</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/json" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">JS</span>JSON</span>
+</div>
+</article>
+<article class="card">
+<h3>Test automation</h3>
+<div class="chips">
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/cypress" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">CY</span>Cypress</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/playwright/playwright-original.svg" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">PL</span>Playwright</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/selenium" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">SE</span>Selenium WebDriver</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/cucumber" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">CU</span>Cucumber</span>
+<span class="chip">
+<span class="logo-fallback" aria-hidden="true">KA</span>Karate API</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/postman" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">PO</span>Postman</span>
+<span class="chip">
+<span class="logo-fallback" aria-hidden="true">SO</span>SoapUI</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/junit5" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">JU</span>JUnit</span>
+<span class="chip">
+<span class="logo-fallback" aria-hidden="true">TE</span>TestNG</span>
+<span class="chip">
+<span class="logo-fallback" aria-hidden="true">AP</span>Applitools</span>
+<span class="chip">
+<span class="logo-fallback" aria-hidden="true">BD</span>BDD</span>
+<span class="chip">
+<span class="logo-fallback" aria-hidden="true">TD</span>TDD</span>
+<span class="chip">
+<span class="logo-fallback" aria-hidden="true">PA</span>Page Object Model</span>
+</div>
+</article>
+<article class="card">
+<h3>Performance &amp; observability</h3>
+<div class="chips">
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/k6" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">K6</span>k6</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/apachejmeter" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">JM</span>JMeter</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/grafana" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">GR</span>Grafana</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/splunk" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">SP</span>Splunk</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/honeycomb" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">HO</span>Honeycomb</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/cypress" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">CY</span>Cypress Cloud</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/splunk" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">SP</span>Splunk On-Call</span>
+</div>
+</article>
+<article class="card">
+<h3>Cloud &amp; distributed systems</h3>
+<div class="chips">
+<span class="chip">
+<img class="skill-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">AW</span>AWS</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/googlecloud" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">GC</span>GCP</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/confluent" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">CO</span>Confluent Cloud Kafka</span>
+<span class="chip">
+<span class="logo-fallback" aria-hidden="true">RE</span>REST</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/graphql" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">GR</span>GraphQL</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/dialogflow" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">DI</span>Dialogflow CX</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/okta" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">OK</span>Okta</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/auth0" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">AU</span>Auth0</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/statsig" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">ST</span>Statsig</span>
+</div>
+</article>
+<article class="card">
+<h3>DevOps &amp; collaboration</h3>
+<div class="chips">
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/circleci" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">CI</span>CircleCI</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/jenkins" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">JE</span>Jenkins</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/githubactions" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">GI</span>GitHub Actions</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/gitlab" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">GI</span>GitLab CI</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuredevops/azuredevops-original.svg" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">AZ</span>Azure DevOps</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/bamboo" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">BA</span>Bamboo</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/git" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">GI</span>Git</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/github" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">GI</span>GitHub</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/gitlab" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">GI</span>GitLab</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/bitbucket" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">BI</span>Bitbucket</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/jira" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">JI</span>Jira</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/confluence" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">CO</span>Confluence</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/nodedotjs" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">NO</span>Node.js</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/npm" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">NP</span>npm</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/apachemaven" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">MA</span>Maven</span>
+</div>
+</article>
+<article class="card">
+<h3>Databases &amp; environments</h3>
+<div class="chips">
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/mysql" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">MY</span>MySQL</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/postgresql" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">PO</span>PostgreSQL</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/mongodb" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">MO</span>MongoDB</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/redis" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">RE</span>Redis</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-original.svg" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">SQ</span>SQL Server</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/oracle/oracle-original.svg" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">OR</span>Oracle</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/macos" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">MA</span>macOS</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.simpleicons.org/linux" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">LI</span>Linux</span>
+<span class="chip">
+<img class="skill-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/windows11/windows11-original.svg" alt="" width="19" height="19" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+<span class="logo-fallback" hidden aria-hidden="true">WI</span>Windows</span>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section id="contact" class="section contact">
+<div class="wrap">
+<h2>Let's connect.</h2>
+<p class="section-intro">Interested in test automation, quality engineering, or building reliable software? Connect with me on LinkedIn or explore my GitHub.</p>
+<div class="actions">
+<a class="btn primary" href="https://www.linkedin.com/in/ahmad-n-08a600288/">LinkedIn</a>
+<a class="btn" href="https://github.com/Zaki-SDET">GitHub</a>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap footer-row">
+<span>© 2026 Ahmad Zaki</span>
+<span>Software quality engineering · Phoenix, AZ</span>
+</div>
+</footer>
+<script>
+(function(){
+  const first=document.getElementById('first-name');
+  const last=document.getElementById('last-name');
+  const cursor=document.getElementById('typing-cursor');
+  if(!first||!last||!cursor||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const firstText='Ahmad ', lastText='Zaki.', full=firstText+lastText;
+  let i=0;
+  first.textContent='';last.textContent='';cursor.classList.add('active');
+  function type(){
+    i++;
+    first.textContent=full.slice(0,Math.min(i,firstText.length));
+    last.textContent=i>firstText.length?full.slice(firstText.length,i):'';
+    if(i<full.length)window.setTimeout(type,125);
+    else window.setTimeout(function(){cursor.classList.remove('active')},1600);
+  }
+  window.setTimeout(type,340);
+})();
+</script>
+</body>
+</html>
